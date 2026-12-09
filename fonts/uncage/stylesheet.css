@@ -1,0 +1,32 @@
+@font-face {
+    font-family: 'UNCAGE Med';
+    src: url('UNCAGE-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'UNCAGE SemBd';
+    src: url('UNCAGE-SemiBold.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'UNCAGE';
+    src: url('UNCAGE-Regular.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'UNCAGE';
+    src: url('UNCAGE-Bold.woff2') format('woff2');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
