@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             try {
                 await navigator.clipboard.writeText(text);
-                showToast(`Контакт скопирован`);
+                showToast(`Copied to clipboard`);
             } catch (err) {
                 // Fallback для старых браузеров / http
                 const textarea = document.createElement('textarea');

@@ -8,7 +8,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+
+    <!-- hreflang: замени домен на свой после покупки -->
+    <link rel="alternate" hreflang="ru" href="https://alexey-sl-3dart.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://alexey-sl-3dart.vercel.app/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://alexey-sl-3dart.vercel.app/" />
+
 </head>
 <body>
 
@@ -17,6 +24,10 @@
         <div class="container">
             <nav class="nav">
                 <a href="#" class="logo">Alexey_sl_3Dart</a>
+                <div class="lang-switch" data-lang="ru">
+                    <span class="lang-switch__opt">RU</span>
+                    <a href="/en/index.html" class="lang-switch__opt">EN</a>
+                </div>
                 <ul class="nav-menu">
                     <li><a href="#portfolio" class="nav-link">Проекты</a></li>
                     <li><a href="#contact" class="nav-link">Контакты</a></li>
@@ -33,16 +44,15 @@
         <section class="hero">
             <div class="container">
                 <div class="hero-content">
-                    <p class="hero-subtitle">Я 3D-художник</p>
-                    <h1 class="hero-title">
+                    <p class="hero-subtitle" data-aos="fade-down" data-aos-delay="0">Я 3D-художник</p>
+                    <h1 class="hero-title" data-aos="fade-up" data-aos-delay="100">
                         Добро пожаловать <br> на мой сайт!
-                        <!-- <br> -->
                     </h1>
-                    <p class="hero-description">
+                    <p class="hero-description" data-aos="fade-up" data-aos-delay="200">
                         Если вам нужны мои услуги - свяжитесь со мной по предоставленным контактам. <br>
                         Если хотите оценить мои компетенции - рассмотрите мои работы здесь, или на <a href="https://www.artstation.com/" class="link-arrow">ArtStation.</a>
                     </p>
-                    <div class="hero-buttons">
+                    <div class="hero-buttons" data-aos="fade-up" data-aos-delay="300">
                         <a href="projects.html" class="btn btn-primary">Смотреть работы</a>
                         <a href="#contact" class="btn btn-outline">Связаться</a>
                     </div>
@@ -55,13 +65,13 @@
         <!-- Навыки -->
         <section id="skills" class="section">
             <div class="container">
-                <h2 class="section-title text-center">Мой <span class="accent">инструментарий</span></h2>
+                <h2 class="section-title text-center" data-aos="fade-up">Мой <span class="accent">инструментарий</span></h2>
                 
                 <!-- Сетка иконок навыков -->
                 <div class="skills-stack">
                     <div class="skills-stack">
                         <!-- Основные инструменты -->
-                        <div class="primary-tools">
+                        <div class="primary-tools" data-aos="zoom-in">
                             <div class="tool-icon-simple" data-tooltip="Blender">
                                 <img src="img/icons/blender.svg" alt="Blender" class="tool-logo">
                             </div>
@@ -74,7 +84,7 @@
                         <div class="tools-divider"></div>
 
                         <!-- Вспомогательные программы -->
-                        <div class="secondary-tools">
+                        <div class="secondary-tools" data-aos="zoom-in" data-aos-delay="200">
                             <div class="tool-icon-simple" data-tooltip="Hunyuan">
                                 <img src="img/icons/HY.png" alt="Hunyuan" class="tool-logo">
                             </div>
@@ -109,11 +119,11 @@
         <!-- Портфолио -->
         <section id="portfolio" class="section">
             <div class="container">
-                <h2 class="section-title text-center">Избранные <span class="accent">проекты</span></h2>
+                <h2 class="section-title text-center" data-aos="fade-up">Избранные <span class="accent">проекты</span></h2>
                 
                 <div class="portfolio-grid">
                     <!-- Проект 1 -->
-                    <a href="project.html?id=1" class="project-card-link">
+                    <a href="project.html?id=1" class="project-card-link" data-aos="fade-right">
                         <div class="project-card project-card--full">
                             <div class="project-image">
                                 <img src="img/bld1/2.jpg" alt="911" class="project-thumbnail">
@@ -129,7 +139,7 @@
                         </div>
                     </a>
                     <!-- Проект 2 -->
-                    <a href="project.html?id=2" class="project-card-link">
+                    <a href="project.html?id=2" class="project-card-link" data-aos="fade-left">
                         <div class="project-card project-card--full">
                             <div class="project-image">
                                 <img src="img/bld2/3.jpg" alt="Holy Hand" class="project-thumbnail">
@@ -145,7 +155,7 @@
                         </div>
                     </a>
                     <!-- Проект 3 -->
-                    <a href="project.html?id=3" class="project-card-link">
+                    <a href="project.html?id=3" class="project-card-link" data-aos="fade-right">
                         <div class="project-card project-card--full">
                             <div class="project-image">
                                 <img src="img/bld3/7.jpg" alt="M9" class="project-thumbnail">
@@ -163,7 +173,7 @@
                 </div>
 
                 <div class="portfolio-more">
-                    <a href="projects.html" class="link-arrow">
+                    <a href="projects.html" class="link-arrow" data-aos="fade-down">
                         Смотреть все работы
                     </a>
                 </div>
@@ -176,12 +186,12 @@
         <section id="contact" class="section">
             <div class="container">
                 <div class="contact-box">
-                    <h2 class="section-title text-center">Мои <span class="accent">контакты</span></h2>
+                    <h2 class="section-title text-center" data-aos="fade-up">Мои <span class="accent">контакты</span></h2>
 
                     <div class="contact-platforms">
 
                         <!-- Email -->
-                        <div class="contact-platform">
+                        <div class="contact-platform" data-aos="zoom-in" data-aos-delay="0">
                             <span class="contact-platform-icon">
                                 <img src="img/icons/Gmail.png" alt="Email" class="contact-platform-logo">
                             </span>
@@ -191,7 +201,7 @@
                         </div>
 
                         <!-- Telegram -->
-                        <div class="contact-platform">
+                        <div class="contact-platform" data-aos="zoom-in" data-aos-delay="100">
                             <span class="contact-platform-icon">
                                 <img src="img/icons/telegram.png" alt="Telegram" class="contact-platform-logo">
                             </span>
@@ -201,7 +211,7 @@
                         </div>
 
                         <!-- ArtStation -->
-                        <div class="contact-platform">
+                        <div class="contact-platform" data-aos="zoom-in" data-aos-delay="200">
                             <span class="contact-platform-icon">
                                 <img src="img/icons/artstation.svg" alt="ArtStation" class="contact-platform-logo">
                             </span>
@@ -223,6 +233,25 @@
 
     <script src="script.js"></script>
     <script src="projects-data.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 700,        // длительность анимации (мс)
+            easing: 'ease-out-cubic',
+            once: true,          // анимировать только один раз (не откатывать назад)
+            offset: 80,          // насколько раньше «низа экрана» срабатывает анимация
+            delay: 0,
+            // disable: 'mobile'
+        });
+    </script>
+    <script>
+        (function () {
+            const langEn = document.getElementById('lang-en');
+            if (!langEn) return;
+            const id = new URLSearchParams(window.location.search).get('id');
+            langEn.href = '/en/project.html' + (id ? '?id=' + id : '');
+        })();
+    </script>
 
 </body>
 </html>

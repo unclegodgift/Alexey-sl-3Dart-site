@@ -9,14 +9,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
     <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+
+    <!-- hreflang: замени домен на свой после покупки -->
+    <link rel="alternate" hreflang="ru" href="https://alexey-sl-3dart.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://alexey-sl-3dart.vercel.app/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://alexey-sl-3dart.vercel.app/" />
+
 </head>
 <body>
 
+    <!-- Навигация -->
     <header class="header">
         <div class="container">
             <nav class="nav">
                 <a href="index.html" class="logo">Alexey_sl_3Dart</a>
+                <div class="lang-switch" data-lang="ru">
+                    <span class="lang-switch__opt">RU</span>
+                    <a href="#" class="lang-switch__opt" id="lang-en">EN</a>
+                </div>
                 <ul class="nav-menu">
                     <li><a href="index.html" class="nav-link">На главную</a></li>
                 </ul>
@@ -29,23 +41,24 @@
 
     <main>
         <div class="container back-container">
-            <a href="projects.html" class="back-link">
+            <a href="projects.html" class="back-link" data-aos="fade-down">
                 <i data-feather="arrow-left"></i> Назад
             </a>
         </div>
 
         <section class="project-header">
             <div class="container">
-                <h1 class="project-page-title" id="project-title">Загрузка...</h1>
-                <p class="project-page-subtitle" id="project-category"></p>
+                <h1 class="project-page-title" id="project-title" data-aos="fade-right" data-aos-delay="100">Загрузка...</h1>
+                <p class="project-page-subtitle" id="project-category" data-aos="fade-right" data-aos-delay="200"></p>
             </div>
         </section>
 
         <section class="project-viewer">
             <div class="container">
-                <div class="image-slider">
+                <div class="image-slider" data-aos="fade-up" data-aos-delay="300">
                     <div class="slider-main">
                         <img id="main-image" src="" alt="" class="main-image">
+                        <img id="second-image" src="" alt="" class="main-image hidden">
                         <button class="slider-nav prev" id="prev-image"><i data-feather="chevron-left"></i></button>
                         <button class="slider-nav next" id="next-image"><i data-feather="chevron-right"></i></button>
                     </div>
@@ -57,17 +70,17 @@
         <section class="project-details section">
             <div class="container project-details-grid">
                 <div class="project-description">
-                    <h2>О проекте</h2>
-                    <p id="project-description"></p>
+                    <h2 data-aos="fade-right">О проекте</h2>
+                    <p id="project-description" data-aos="fade-right" data-aos-delay="50"></p>
                 </div>
                 <div class="project-meta">
                     <div class="meta-item">
-                        <h4>Софт</h4>
-                        <p id="project-software"></p>
+                        <h4 data-aos="fade-left">Софт</h4>
+                        <p id="project-software" data-aos="fade-left" data-aos-delay="50"></p>
                     </div>
                     <div class="meta-item">
-                        <h4>Polycount</h4>
-                        <p id="project-date"></p>
+                        <h4 data-aos="fade-left">Triangles</h4>
+                        <p id="project-date" data-aos="fade-left" data-aos-delay="50"></p>
                     </div>
                 </div>
             </div>
@@ -91,5 +104,25 @@
     <script src="script.js"></script>
     <script src="projects-data.js"></script>
     <script src="project-viewer.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 700,        // длительность анимации (мс)
+            easing: 'ease-out-cubic',
+            once: true,          // анимировать только один раз (не откатывать назад)
+            offset: 80,          // насколько раньше «низа экрана» срабатывает анимация
+            delay: 0,
+            // disable: 'mobile'  // ← раскомментируй, если на телефоне анимации мешают
+        });
+    </script>
+    <script>
+        (function () {
+            const langEn = document.getElementById('lang-en');
+            if (!langEn) return;
+            const id = new URLSearchParams(window.location.search).get('id');
+            langEn.href = '/en/project.html' + (id ? '?id=' + id : '');
+        })();
+    </script>
+    
 </body>
 </html>

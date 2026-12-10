@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexey_sl_3Dart — Project</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../project.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+
+    <!-- hreflang -->
+    <link rel="alternate" hreflang="ru" href="https://alexey-sl-3dart.vercel.app/project.html" />
+    <link rel="alternate" hreflang="en" href="https://alexey-sl-3dart.vercel.app/en/project.html" />
+    <link rel="alternate" hreflang="x-default" href="https://alexey-sl-3dart.vercel.app/project.html" />
+
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">Alexey_sl_3Dart</a>
+                <div class="lang-switch" data-lang="en">
+                    <a href="#" class="lang-switch__opt" id="lang-ru">RU</a>
+                    <span class="lang-switch__opt">EN</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                </ul>
+                <button class="mobile-menu-btn" aria-label="Menu">
+                    <i data-feather="menu"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container back-container">
+            <a href="projects.html" class="back-link" data-aos="fade-down">
+                <i data-feather="arrow-left"></i> Back
+            </a>
+        </div>
+
+        <section class="project-header">
+            <div class="container">
+                <h1 class="project-page-title" id="project-title" data-aos="fade-right" data-aos-delay="100">Loading...</h1>
+                <p class="project-page-subtitle" id="project-category" data-aos="fade-right" data-aos-delay="200"></p>
+            </div>
+        </section>
+
+        <section class="project-viewer">
+            <div class="container">
+                <div class="image-slider" data-aos="fade-up" data-aos-delay="300">
+                    <div class="slider-main">
+                        <img id="main-image" src="" alt="" class="main-image">
+                        <img id="second-image" src="" alt="" class="main-image hidden">
+                        <button class="slider-nav prev" id="prev-image"><i data-feather="chevron-left"></i></button>
+                        <button class="slider-nav next" id="next-image"><i data-feather="chevron-right"></i></button>
+                    </div>
+                    <div class="slider-thumbnails" id="thumbnails"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="project-details section">
+            <div class="container project-details-grid">
+                <div class="project-description">
+                    <h2 data-aos="fade-right">About project</h2>
+                    <p id="project-description" data-aos="fade-right" data-aos-delay="50"></p>
+                </div>
+                <div class="project-meta">
+                    <div class="meta-item">
+                        <h4 data-aos="fade-left">Software</h4>
+                        <p id="project-software" data-aos="fade-left" data-aos-delay="50"></p>
+                    </div>
+                    <div class="meta-item">
+                        <h4 data-aos="fade-left">Triangles</h4>
+                        <p id="project-date" data-aos="fade-left" data-aos-delay="50"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Фиксированная нижняя навигация между проектами -->
+        <div class="project-bottom-nav">
+            <div class="container nav-container">
+                <a id="prev-project" href="#" class="project-nav-link prev">
+                    <i data-feather="arrow-left"></i>
+                    <span>Previous project</span>
+                </a>
+                <a id="next-project" href="#" class="project-nav-link next">
+                    <span>Next project</span>
+                    <i data-feather="arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script src="../script.js"></script>
+    <script src="projects-data.js"></script>
+    <script src="../project-viewer.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 700,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 80,
+            delay: 0,
+        });
+
+        // Переключатель языка: сохраняем ?id=N при переходе на русскую версию
+        (function () {
+            const langRu = document.getElementById('lang-ru');
+            if (!langRu) return;
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            langRu.href = '../project.html' + (id ? '?id=' + id : '');
+        })();
+    </script>
+    <script>
+        (function () {
+            const langRu = document.getElementById('lang-ru');
+            if (!langRu) return;
+            const id = new URLSearchParams(window.location.search).get('id');
+            langRu.href = '/project.html' + (id ? '?id=' + id : '');
+        })();
+    </script>
+
+</body>
+</html>

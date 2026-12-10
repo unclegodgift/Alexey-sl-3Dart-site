@@ -64,6 +64,8 @@ body {
     line-height: 1.6;
     min-height: 100vh;
     font-weight: 400;
+
+    overflow-x: hidden;
 }
 
 html {
@@ -141,8 +143,8 @@ html {
 .nav {
     position: relative;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    gap: 32px;
     padding: 24px 0;
 }
 
@@ -152,6 +154,7 @@ html {
     letter-spacing: -0.02em;
     color: #fbbf24;
     text-decoration: none;
+    margin-right: auto;
 }
 
 .nav-menu {
@@ -633,6 +636,71 @@ html {
     flex-shrink: 0;
 }
 
+/* Переключатель языка (pill toggle) */
+.lang-switch {
+    position: relative;
+    display: inline-flex;
+    padding: 3px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+}
+
+/* Жёлтый ползунок */
+.lang-switch::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    height: calc(100% - 6px);
+    background: #fbbf24;
+    border-radius: 999px;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 0;
+}
+
+/* Позиция ползунка зависит от активного языка */
+.lang-switch[data-lang="en"]::before {
+    transform: translateX(100%);
+}
+
+/* Опции внутри */
+.lang-switch__opt {
+    position: relative;
+    z-index: 1;
+    min-width: 36px;
+    padding: 5px 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-align: center;
+    text-decoration: none;
+    color: #a1a1aa;
+    transition: color 0.2s;
+    cursor: pointer;
+}
+
+.lang-switch__opt:hover {
+    color: #efefef;
+}
+
+/* Активная опция — тёмный текст поверх жёлтого */
+.lang-switch[data-lang="ru"] .lang-switch__opt:first-child,
+.lang-switch[data-lang="en"] .lang-switch__opt:last-child {
+    color: #0b0b0b;
+    cursor: default;
+}
+
+/* На мобильном чуть компактнее */
+@media (max-width: 768px) {
+    .lang-switch__opt {
+        min-width: 32px;
+        padding: 4px 10px;
+    }
+}
+
+
 /* ================= АДАПТИВНОСТЬ ================= */
 @media (max-width: 1024px) {
     .hero-title {
@@ -650,6 +718,10 @@ html {
 }
 
 @media (max-width: 768px) {
+
+    .nav {
+        gap: 20px;
+    }
 
     .projects-grid {
         grid-template-columns: 1fr;

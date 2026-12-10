@@ -22,18 +22,67 @@ const images = project.images;
 
 function initImageSlider() {
     const mainImage = document.getElementById('main-image');
+    const secondImage = document.getElementById('second-image');
     const thumbnailsContainer = document.getElementById('thumbnails');
     const prevBtn = document.getElementById('prev-image');
     const nextBtn = document.getElementById('next-image');
 
-    if (!mainImage || !thumbnailsContainer) return;
+    if (!mainImage || !secondImage || !thumbnailsContainer) return;
 
-    function updateMainImage(index) {
-        mainImage.src = images[index].src;
-        mainImage.alt = images[index].alt;
+    // Кто сейчас видим / кто в тени — меняются ролями после каждого перехода
+    let activeImage = mainImage;
+    let inactiveImage = secondImage;
+    let updateToken = 0;
+
+    function setActiveThumb(index) {
         document.querySelectorAll('.thumbnail').forEach((thumb, i) => {
             thumb.classList.toggle('active', i === index);
         });
+    }
+
+    function updateMainImage(index) {
+        const newSrc = images[index].src;
+        const newAlt = images[index].alt;
+
+        setActiveThumb(index);
+
+        // Первая картинка при загрузке — без кроссфейда
+        if (!activeImage.getAttribute('src')) {
+            activeImage.src = newSrc;
+            activeImage.alt = newAlt;
+            return;
+        }
+
+        // Клик по уже показанной картинке — не мигаем
+        if (activeImage.getAttribute('src') === newSrc) return;
+
+        const myToken = ++updateToken;
+
+        const preload = new Image();
+        const commitSwap = () => {
+            if (myToken !== updateToken) return;
+
+            // Фиксируем роли локально — своп переменных больше не сломает логику
+            const outgoing = activeImage;
+            const incoming = inactiveImage;
+
+            incoming.src = newSrc;
+            incoming.alt = newAlt;
+
+            // Форсируем reflow: браузер должен применить новый src до смены opacity,
+            // иначе возможен кадр без изображения
+            void incoming.offsetWidth;
+
+            outgoing.classList.add('hidden');       // плавно в 0
+            incoming.classList.remove('hidden');    // плавно в 1
+
+            // Меняем роли уже после того, как классы применены к правильным элементам
+            activeImage = incoming;
+            inactiveImage = outgoing;
+        };
+        preload.onload = commitSwap;
+        preload.onerror = commitSwap;
+        preload.src = newSrc;
     }
 
     function showPrev() {
